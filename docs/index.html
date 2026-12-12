@@ -5,7 +5,18 @@
 <meta name="generator" content="WheelBudget">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>WheelBudget · Disk space before install</title>
+<title>WheelBudget · Estimate Python install size on each drive</title>
+<meta name="description" content="Will PyTorch and NumPy fit? Compare uv cache and install drives in a two-drive demo with measured Python wheel sizes and simulated free space.">
+<link rel="canonical" href="https://lyzh205.github.io/WheelBudget/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lyzh205.github.io/WheelBudget/">
+<meta property="og:title" content="WheelBudget · Will this Python install fit?">
+<meta property="og:description" content="Two Windows wheels total 242.49 MiB but expand to 1.23 GiB. Try moving the cache to see which drive runs out of space.">
+<meta property="og:image" content="https://lyzh205.github.io/WheelBudget/wheelbudget.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="PyTorch and NumPy on Windows. 242.49 MiB to download, 1.23 GiB unpacked.">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}
 :root{--paper:#f6f5ef;--ink:#192d2a;--muted:#52635d;--line:#cbd1c8;--green:#17624b;--amber:#8c5618;--red:#973d26;--white:#fffef9;font-family:"Segoe UI",Arial,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
@@ -25,11 +36,36 @@ fieldset{margin:14px 0 0;padding:0;border:0;min-width:0}legend{font-size:13px;fo
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{font-weight:600;color:var(--muted)}th:first-child,td:first-child{text-align:left;width:60%;overflow-wrap:anywhere}td:first-child{font-family:ui-monospace,monospace}
 details{margin:16px 0;color:var(--muted);font-size:13px;line-height:1.65}summary{color:var(--ink);cursor:pointer;font-weight:600}details p{max-width:84ch}.issues{color:var(--red);overflow-wrap:anywhere}.issues:empty{display:none}html[lang=zh-CN] p.copy{text-indent:2em}
 @media(max-width:700px){main,header{width:calc(100% - 28px)}main{padding-top:24px}.grid{grid-template-columns:minmax(0,1fr)}.panel{padding:16px}.stat{padding:0 8px}th:first-child,td:first-child{width:50%}header{gap:8px}.legend{gap:8px}.nums{align-items:flex-start}.nums span:last-child{text-align:right}}
-@media print{header button,fieldset{display:none}.grid{grid-template-columns:1.7fr 1fr}main,header{width:100%}.panel{break-inside:avoid}}
+a{color:var(--green);text-underline-offset:3px}
+a:focus-visible{outline:3px solid #3077b4;outline-offset:3px}
+.repo,.download{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border-radius:5px;background:var(--ink);color:white;text-decoration:none;font-weight:600;font-size:14px}
+.repo:hover,.download:hover{background:var(--green)}
+.repo span:first-child{color:#f8db89;font-size:18px;line-height:1}
+.try{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:26px 0;padding:18px 22px;border-left:4px solid var(--green);background:#e7eee4}
+.try h2{margin-bottom:4px}
+.try p{margin:0;color:#41534d;font-size:14px;line-height:1.55}
+.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14px}
+@media(max-width:700px){
+  header{flex-wrap:wrap;padding:15px 0 12px}
+  header .flag{order:1;flex-basis:100%}
+  header strong{font-size:18px}
+  header button{margin-left:auto;padding:7px 9px;font-size:13px}
+  .repo{font-size:13px;padding:8px 10px;gap:4px}
+  .try{padding:15px;gap:12px}
+  .actions{gap:12px}
+}
+@media(max-width:385px){.repo span:first-child{display:none}.repo{font-size:12px;padding:8px}.symbol{display:none}}
+@media print{header button,fieldset,.repo,.try{display:none}.grid{grid-template-columns:1.7fr 1fr}main,header{width:100%}.panel{break-inside:avoid}}
 </style>
 </head>
 <body>
-<header><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><strong>WheelBudget</strong><span class="flag" id="flag"></span><button type="button" id="language">中文</button></header>
+<header>
+  <span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+  <strong>WheelBudget</strong>
+  <span class="flag" id="flag"></span>
+  <button type="button" id="language">中文</button>
+  <a class="repo" href="https://github.com/lyzh205/WheelBudget"><span aria-hidden="true">☆</span><span id="repo-label">Star on GitHub</span></a>
+</header>
 <main>
 <p id="source" class="source"></p><h1 id="headline" class="title" aria-live="polite"></h1>
 <div class="grid">
@@ -40,6 +76,16 @@ details{margin:16px 0;color:var(--muted);font-size:13px;line-height:1.65}summary
 <fieldset><legend data-i="state"></legend><div class="choices"><button type="button" id="cold" data-i="cold"></button><button type="button" id="warm" data-i="warm"></button></div></fieldset>
 <p id="advice" class="note copy"></p></section></div>
 <div class="stats"><div class="stat"><span data-i="compressed"></span><strong id="comp"></strong></div><div class="stat"><span data-i="expanded"></span><strong id="exp"></strong></div><div class="stat"><span data-i="read"></span><strong id="read"></strong></div></div>
+<section class="try">
+  <div>
+    <h2 id="try-title">Check your own project</h2>
+    <p class="copy" id="try-copy">Run the portable app locally with Python 3.11+ to check your own drives.</p>
+  </div>
+  <div class="actions">
+    <a class="download" id="download" href="https://github.com/lyzh205/WheelBudget/releases/latest/download/wheelbudget.pyz">Download .pyz</a>
+    <a id="guide" href="https://github.com/lyzh205/WheelBudget#try-it-with-python-311">Quick start</a>
+  </div>
+</section>
 <section><h2 id="wheelhead"></h2><table><thead><tr><th data-i="file"></th><th data-i="compressed"></th><th data-i="expanded"></th></tr></thead><tbody id="packages"></tbody></table></section>
 <section class="issues" id="issues"></section><details><summary data-i="how"></summary><p class="copy" id="method"></p></details>
 </main>
@@ -52,7 +98,9 @@ const words = {
  en:{demo:"Demo · simulated drives",live:"Local report",space:"Space by filesystem",compare:"Compare layouts",where:"Wheel cache",current:"Current location",relocated:"On target drive",state:"Starting cache",cold:"Empty",warm:"Already populated",payload:"Expected payload",allow:"Planning allowance",free:"Available",compressed:"Compressed wheels",expanded:"Expanded files",read:"Wheel metadata fetched",file:"Wheel",how:"How this estimate works",packages:"Selected wheels",unknown:"Unmeasured items",short:"Short",tight:"Tight",fits:"Fits",cache:"cache",target:"environment",staging:"staging",shortTitle:(v,n)=>v+" is short by "+n,tightTitle:v=>v+" has little headroom",fitsTitle:"The selected wheels fit",incomplete:"More information is needed",demoSource:"PyTorch 2.8.0 + NumPy 2.2.6 · Windows x64",range:(p,a)=>"Payload "+p+" · allowance "+a,avail:n=>n+" available",move:"Putting the cache on the target drive makes this plan fit. Compare the two layouts before changing UV_CACHE_DIR.",same:"Both paths use the same filesystem.",warmNote:"The warm scenario assumes every selected wheel is already cached.",what:"Layout changes are simulated. Available space was captured when the report was created.",method:n=>"The payload counts expanded wheel files in the cache and any required environment copy. The allowance adds possible copy fallback, compressed staging and "+n+" reserve per active volume. Model weights, source builds, interpreter downloads and other processes can change total space."},
  zh:{demo:"示例 · 模拟磁盘",live:"本机报告",space:"各盘空间",compare:"比较布局",where:"依赖缓存位置",current:"当前位置",relocated:"放到安装盘",state:"起始缓存",cold:"空缓存",warm:"依赖已缓存",payload:"预计文件占用",allow:"含余量预算",free:"当前可用",compressed:"安装包下载体积",expanded:"包内文件展开体积",read:"仅读取的远程包数据",file:"安装包",how:"估算方法",packages:"选中的安装包",unknown:"未能估算的项目",short:"空间不足",tight:"余量偏小",fits:"空间足够",cache:"缓存",target:"环境",staging:"暂存",shortTitle:(v,n)=>v+" 还差 "+n,tightTitle:v=>v+" 的预留空间偏小",fitsTitle:"这些安装包的空间预算充足",incomplete:"仍有项目需要核实",demoSource:"PyTorch 2.8.0 + NumPy 2.2.6 · Windows x64",range:(p,a)=>"占用 "+p+" · 预算 "+a,avail:n=>"可用 "+n,move:"把缓存放到安装盘后，预计空间足够。可以切换布局查看结果，再决定是否调整 UV_CACHE_DIR。",same:"缓存和安装目录位于同一文件系统。",warmNote:"热缓存情形假设所选安装包都已缓存。",what:"切换布局只改变估算。可用空间取自生成报告时的测量。",method:n=>"预计占用包括缓存展开文件和环境所需的副本。预算还考虑复制回退、压缩包暂存，并为每个涉及写入的盘保留 "+n+"。模型权重、源码构建、解释器下载和其他进程可能产生额外占用。"}
 };
-let lang = navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
+const requestedLanguage = new URLSearchParams(location.search).get("lang");
+const browserLanguage = navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
+let lang = ["zh","en"].includes(requestedLanguage) ? requestedLanguage : browserLanguage;
 let [layout,state] = data.selected.split("-");
 function size(bytes){
  const units=["B","KiB","MiB","GiB","TiB"]; let i=0;
@@ -66,6 +114,14 @@ function add(parent,tag,cls,label){
 function render(){
  const t=words[lang], current=data.scenarios[layout+"-"+state];
  document.documentElement.lang=lang==="zh"?"zh-CN":"en";el("language").textContent=lang==="zh"?"English":"中文";
+ const chinese = lang === "zh";
+ document.title = chinese ? "WheelBudget · 安装 Python 依赖前，检查各盘空间" : "WheelBudget · Estimate Python install size on each drive";
+ el("repo-label").textContent = chinese ? "去 GitHub 点星" : "Star on GitHub";
+ el("try-title").textContent = chinese ? "检查自己的项目" : "Check your own project";
+ el("try-copy").textContent = chinese ? "用 Python 3.11 或更新版本运行便携版，就能读取本机各盘的可用空间。" : "Run the portable app locally with Python 3.11+ to check your own drives.";
+ el("download").textContent = chinese ? "下载便携版 .pyz" : "Download .pyz";
+ el("guide").textContent = chinese ? "中文使用说明" : "Quick start";
+ el("guide").href = chinese ? "https://github.com/lyzh205/WheelBudget/blob/main/README.zh-CN.md#先试一次" : "https://github.com/lyzh205/WheelBudget#try-it-with-python-311";
  document.querySelectorAll("[data-i]").forEach(n=>n.textContent=t[n.dataset.i]);
  el("flag").textContent=data.demo?t.demo:t.live;el("source").textContent=data.demo?t.demoSource:data.title;
  const short=current.volumes.filter(v=>v.status==="short").sort((a,b)=>(a.free-a.payload)-(b.free-b.payload))[0];
