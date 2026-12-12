@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="WheelBudget">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>WheelBudget · Disk space before install</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f5ef;--ink:#192d2a;--muted:#52635d;--line:#cbd1c8;--green:#17624b;--amber:#8c5618;--red:#973d26;--white:#fffef9;font-family:"Segoe UI",Arial,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
+body{margin:0}main,header{width:min(1080px,calc(100% - 48px));margin:auto}
+header{display:flex;align-items:center;gap:12px;padding:22px 0 16px;border-bottom:1px solid var(--line)}header strong{font-size:21px;letter-spacing:-.05em}header .flag{margin-left:auto;color:var(--muted);font:12px/1.5 ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid #9aa79c;background:var(--white);padding:8px 12px;border-radius:5px}button:focus-visible,summary:focus-visible{outline:3px solid #3077b4;outline-offset:3px}
+.symbol{width:29px;height:29px;display:inline-grid;grid-template-columns:repeat(3,4px);gap:3px;align-items:end;justify-content:center;padding:6px 0;background:var(--ink);border-radius:5px}.symbol i{background:#b9e4b3;height:7px}.symbol i:nth-child(2){height:11px}.symbol i:nth-child(3){height:16px}
+main{padding:34px 0 48px}.source{margin:0;color:var(--muted);font:13px/1.5 ui-monospace,monospace}.title{font-size:clamp(32px,5vw,57px);line-height:1.05;letter-spacing:-.055em;margin:13px 0 24px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(245px,1fr);gap:18px;align-items:start}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:20px 23px}.panel h2,section h2{font-size:17px;line-height:1.3;margin:0 0 15px;letter-spacing:-.025em}
+.drive+.drive{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}
+.drive .head,.drive .nums,.legend{display:flex;justify-content:space-between;align-items:center;gap:8px}.drive strong{font:700 17px/1.3 ui-monospace,monospace;overflow-wrap:anywhere}.roles,.nums,.legend,.note{font-size:12px;line-height:1.55;color:var(--muted)}.verdict{font-weight:650;font-size:13px}.short{color:var(--red)}.tight{color:var(--amber)}.fits{color:var(--green)}
+.track{height:15px;background:#e7eae2;position:relative;margin:12px 0 6px;border-radius:3px}.band,.core,.mark{position:absolute;top:0;height:100%;left:0}.band{background:repeating-linear-gradient(135deg,#c8d3c4,#c8d3c4 3px,#e5ebe0 3px,#e5ebe0 6px);border-radius:3px}.core{background:#54816b;border-radius:3px}.drive.short .core{background:#b96043}.mark{height:21px;top:-3px;width:2px;background:var(--ink);transform:translateX(-2px)}
+.legend{justify-content:flex-start;flex-wrap:wrap;padding-top:15px;gap:12px}.legend span{display:inline-flex;align-items:center;gap:5px}.dot{width:12px;height:8px;background:#54816b}.stripe{background:repeating-linear-gradient(135deg,#a8bca5,#a8bca5 2px,#e0e8d9 2px,#e0e8d9 4px)}.tick{width:2px;height:11px;background:var(--ink)}
+fieldset{margin:14px 0 0;padding:0;border:0;min-width:0}legend{font-size:13px;font-weight:600;margin-bottom:6px}.choices{display:flex;gap:4px}.choices button{flex:1;font-size:13px;padding:8px 5px}.choices [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}.choices button:disabled{opacity:.42;cursor:default}
+.note{margin:14px 0 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-block:1px solid var(--line);margin:24px 0;padding:16px 0}.stat{padding:0 20px;border-left:1px solid var(--line)}.stat:first-child{padding-left:0;border:0}.stat span{display:block;font-size:12px;color:var(--muted)}.stat strong{display:block;margin-top:5px;font:600 clamp(16px,2vw,23px)/1.2 ui-monospace,monospace}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{font-weight:600;color:var(--muted)}th:first-child,td:first-child{text-align:left;width:60%;overflow-wrap:anywhere}td:first-child{font-family:ui-monospace,monospace}
+details{margin:16px 0;color:var(--muted);font-size:13px;line-height:1.65}summary{color:var(--ink);cursor:pointer;font-weight:600}details p{max-width:84ch}.issues{color:var(--red);overflow-wrap:anywhere}.issues:empty{display:none}html[lang=zh-CN] p.copy{text-indent:2em}
+@media(max-width:700px){main,header{width:calc(100% - 28px)}main{padding-top:24px}.grid{grid-template-columns:minmax(0,1fr)}.panel{padding:16px}.stat{padding:0 8px}th:first-child,td:first-child{width:50%}header{gap:8px}.legend{gap:8px}.nums{align-items:flex-start}.nums span:last-child{text-align:right}}
+@media print{header button,fieldset{display:none}.grid{grid-template-columns:1.7fr 1fr}main,header{width:100%}.panel{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><strong>WheelBudget</strong><span class="flag" id="flag"></span><button type="button" id="language">中文</button></header>
+<main>
+<p id="source" class="source"></p><h1 id="headline" class="title" aria-live="polite"></h1>
+<div class="grid">
+<section class="panel"><h2 data-i="space"></h2><div id="drives"></div>
+<div class="legend"><span><i class="dot"></i><b data-i="payload"></b></span><span><i class="dot stripe"></i><b data-i="allow"></b></span><span><i class="tick"></i><b data-i="free"></b></span></div></section>
+<section class="panel"><h2 data-i="compare"></h2>
+<fieldset><legend data-i="where"></legend><div class="choices"><button type="button" id="current" data-i="current"></button><button type="button" id="relocated" data-i="relocated"></button></div></fieldset>
+<fieldset><legend data-i="state"></legend><div class="choices"><button type="button" id="cold" data-i="cold"></button><button type="button" id="warm" data-i="warm"></button></div></fieldset>
+<p id="advice" class="note copy"></p></section></div>
+<div class="stats"><div class="stat"><span data-i="compressed"></span><strong id="comp"></strong></div><div class="stat"><span data-i="expanded"></span><strong id="exp"></strong></div><div class="stat"><span data-i="read"></span><strong id="read"></strong></div></div>
+<section><h2 id="wheelhead"></h2><table><thead><tr><th data-i="file"></th><th data-i="compressed"></th><th data-i="expanded"></th></tr></thead><tbody id="packages"></tbody></table></section>
+<section class="issues" id="issues"></section><details><summary data-i="how"></summary><p class="copy" id="method"></p></details>
+</main>
+<script type="application/json" id="report">{"schema":1,"title":"Windows \u00b7 PyTorch + NumPy","demo":true,"status":"short","selected":"current-cold","download":254274207,"expanded":1325124845,"metadata_read":1221023,"reserve":268435456,"link_mode":"share if supported","fixed_staging":false,"can_relocate":true,"scenarios":{"current-cold":{"status":"short","volumes":[{"volume":"C:\\","roles":["cache","staging"],"free":805306368,"payload":1325124845,"allowance":1847834508,"margin":-1042528140,"status":"short"},{"volume":"D:\\","roles":["target"],"free":8589934592,"payload":1325124845,"allowance":1593560301,"margin":6996374291,"status":"fits"}]},"current-warm":{"status":"fits","volumes":[{"volume":"C:\\","roles":["cache","staging"],"free":805306368,"payload":0,"allowance":0,"margin":805306368,"status":"fits"},{"volume":"D:\\","roles":["target"],"free":8589934592,"payload":1325124845,"allowance":1593560301,"margin":6996374291,"status":"fits"}]},"relocated-cold":{"status":"fits","volumes":[{"volume":"D:\\","roles":["cache","target","staging"],"free":8589934592,"payload":1325124845,"allowance":3172959353,"margin":5416975239,"status":"fits"}]},"relocated-warm":{"status":"fits","volumes":[{"volume":"D:\\","roles":["cache","target","staging"],"free":8589934592,"payload":0,"allowance":1593560301,"margin":6996374291,"status":"fits"}]}},"wheels":[{"name":"torch-2.8.0-cp311-cp311-win_amd64.whl","download":241366752,"expanded":1281773951,"metadata_read":1130894,"members":11479},{"name":"numpy-2.2.6-cp311-cp311-win_amd64.whl","download":12907455,"expanded":43350894,"metadata_read":90129,"members":1024}],"unknown":[]}</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("report").textContent);
+const el = id => document.getElementById(id);
+const words = {
+ en:{demo:"Demo · simulated drives",live:"Local report",space:"Space by filesystem",compare:"Compare layouts",where:"Wheel cache",current:"Current location",relocated:"On target drive",state:"Starting cache",cold:"Empty",warm:"Already populated",payload:"Expected payload",allow:"Planning allowance",free:"Available",compressed:"Compressed wheels",expanded:"Expanded files",read:"Wheel metadata fetched",file:"Wheel",how:"How this estimate works",packages:"Selected wheels",unknown:"Unmeasured items",short:"Short",tight:"Tight",fits:"Fits",cache:"cache",target:"environment",staging:"staging",shortTitle:(v,n)=>v+" is short by "+n,tightTitle:v=>v+" has little headroom",fitsTitle:"The selected wheels fit",incomplete:"More information is needed",demoSource:"PyTorch 2.8.0 + NumPy 2.2.6 · Windows x64",range:(p,a)=>"Payload "+p+" · allowance "+a,avail:n=>n+" available",move:"Putting the cache on the target drive makes this plan fit. Compare the two layouts before changing UV_CACHE_DIR.",same:"Both paths use the same filesystem.",warmNote:"The warm scenario assumes every selected wheel is already cached.",what:"Layout changes are simulated. Available space was captured when the report was created.",method:n=>"The payload counts expanded wheel files in the cache and any required environment copy. The allowance adds possible copy fallback, compressed staging and "+n+" reserve per active volume. Model weights, source builds, interpreter downloads and other processes can change total space."},
+ zh:{demo:"示例 · 模拟磁盘",live:"本机报告",space:"各盘空间",compare:"比较布局",where:"依赖缓存位置",current:"当前位置",relocated:"放到安装盘",state:"起始缓存",cold:"空缓存",warm:"依赖已缓存",payload:"预计文件占用",allow:"含余量预算",free:"当前可用",compressed:"安装包下载体积",expanded:"包内文件展开体积",read:"仅读取的远程包数据",file:"安装包",how:"估算方法",packages:"选中的安装包",unknown:"未能估算的项目",short:"空间不足",tight:"余量偏小",fits:"空间足够",cache:"缓存",target:"环境",staging:"暂存",shortTitle:(v,n)=>v+" 还差 "+n,tightTitle:v=>v+" 的预留空间偏小",fitsTitle:"这些安装包的空间预算充足",incomplete:"仍有项目需要核实",demoSource:"PyTorch 2.8.0 + NumPy 2.2.6 · Windows x64",range:(p,a)=>"占用 "+p+" · 预算 "+a,avail:n=>"可用 "+n,move:"把缓存放到安装盘后，预计空间足够。可以切换布局查看结果，再决定是否调整 UV_CACHE_DIR。",same:"缓存和安装目录位于同一文件系统。",warmNote:"热缓存情形假设所选安装包都已缓存。",what:"切换布局只改变估算。可用空间取自生成报告时的测量。",method:n=>"预计占用包括缓存展开文件和环境所需的副本。预算还考虑复制回退、压缩包暂存，并为每个涉及写入的盘保留 "+n+"。模型权重、源码构建、解释器下载和其他进程可能产生额外占用。"}
+};
+let lang = navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
+let [layout,state] = data.selected.split("-");
+function size(bytes){
+ const units=["B","KiB","MiB","GiB","TiB"]; let i=0;
+ while(Math.abs(bytes)>=1024 && i<units.length-1){bytes/=1024;i++;}
+ return new Intl.NumberFormat(lang,{maximumFractionDigits:i?2:0}).format(bytes)+" "+units[i];
+}
+function add(parent,tag,cls,label){
+ const n=document.createElement(tag);if(cls)n.className=cls;if(label!==undefined)n.textContent=label;
+ parent.append(n);return n;
+}
+function render(){
+ const t=words[lang], current=data.scenarios[layout+"-"+state];
+ document.documentElement.lang=lang==="zh"?"zh-CN":"en";el("language").textContent=lang==="zh"?"English":"中文";
+ document.querySelectorAll("[data-i]").forEach(n=>n.textContent=t[n.dataset.i]);
+ el("flag").textContent=data.demo?t.demo:t.live;el("source").textContent=data.demo?t.demoSource:data.title;
+ const short=current.volumes.filter(v=>v.status==="short").sort((a,b)=>(a.free-a.payload)-(b.free-b.payload))[0];
+ const tight=current.volumes.find(v=>v.status==="tight");
+ el("headline").textContent=short?t.shortTitle(short.volume,size(short.payload-short.free)):data.unknown.length?t.incomplete:tight?t.tightTitle(tight.volume):t.fitsTitle;
+ for(const key of ["current","relocated","cold","warm"])el(key).setAttribute("aria-pressed",String(key===layout||key===state));
+ el("relocated").disabled=!data.can_relocate;
+ const drives=el("drives");drives.replaceChildren();
+ for(const v of current.volumes){
+   const row=add(drives,"div","drive "+v.status),head=add(row,"div","head");
+   add(head,"strong","",v.volume);add(head,"span","verdict "+v.status,t[v.status]);
+   add(row,"span","roles",v.roles.map(r=>t[r]).join(" / "));
+   const track=add(row,"div","track");track.setAttribute("aria-hidden","true");
+   const max=Math.max(v.free,v.allowance,1);
+   add(track,"span","band").style.width=(100*v.allowance/max)+"%";
+   add(track,"span","core").style.width=(100*v.payload/max)+"%";
+   add(track,"span","mark").style.left=(100*v.free/max)+"%";
+   const nums=add(row,"div","nums");add(nums,"span","",t.range(size(v.payload),size(v.allowance)));add(nums,"span","",t.avail(size(v.free)));
+ }
+ const alternative=data.scenarios["relocated-"+state],active=data.scenarios["current-"+state];
+ el("advice").textContent=!data.can_relocate?t.same:state==="warm"?t.warmNote:active.status!=="fits"&&alternative.status==="fits"&&!data.unknown.length?t.move:t.what;
+ el("comp").textContent=size(data.download);el("exp").textContent=size(data.expanded);el("read").textContent=size(data.metadata_read);
+ el("wheelhead").textContent=t.packages+" ("+data.wheels.length+")";el("packages").replaceChildren();
+ for(const w of data.wheels){const tr=add(el("packages"),"tr");for(const value of [w.name,size(w.download),size(w.expanded)])add(tr,"td","",value);}
+ el("issues").replaceChildren();if(data.unknown.length){add(el("issues"),"h2","",t.unknown);const list=add(el("issues"),"ul");for(const entry of data.unknown)add(list,"li","",entry.name+" — "+entry.reason);}
+ el("method").textContent=t.method(size(data.reserve));
+}
+for(const k of ["current","relocated"])el(k).onclick=()=>{layout=k;render();};
+for(const k of ["cold","warm"])el(k).onclick=()=>{state=k;render();};
+el("language").onclick=()=>{lang=lang==="zh"?"en":"zh";render();};
+render();
+</script>
+</body>
+</html>
