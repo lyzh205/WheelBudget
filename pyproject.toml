@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wheelbudget"
+version = "0.1.0"
+description = "Check which drive may fill up before installing Python wheels."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["packaging>=25"]
+keywords = ["uv", "python", "disk-space", "preflight", "machine-learning"]
+
+[project.scripts]
+wheelbudget = "wheelbudget.cli:main"
+
+[tool.setuptools]
+packages = ["wheelbudget"]
+
+[tool.setuptools.package-data]
+wheelbudget = ["report.html"]
