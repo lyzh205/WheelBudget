@@ -1,19 +1,36 @@
 # WheelBudget
 
-　　**AI 项目装在 D 盘，为什么 C 盘会先满？** 安装依赖时，压缩包可能先在系统盘的缓存里展开。WheelBudget 在下载大包前读取锁文件，按磁盘列出安装占用，还能算出把缓存放到安装盘是否有用。
+　　**AI 项目装在 D 盘，为什么 C 盘会先满？** uv 可能先把依赖解压到 C 盘的缓存目录。WheelBudget 会在安装前分别估算缓存盘和安装盘需要多少空间，还能算出把缓存换到安装盘是否有用。
 
-　　[English](README.md) · [本地交互示例](docs/index.html) · [实测记录](docs/measurements.md)
+[**在线试一下**](https://lyzh205.github.io/WheelBudget/?lang=zh) · [下载便携版](https://github.com/lyzh205/WheelBudget/releases/latest/download/wheelbudget.pyz) · [实测记录](docs/measurements.md) · [English](README.md)
+
+[![Windows 上两个安装包共 242.49 MiB，展开后为 1.23 GiB。点击打开交互示例。](docs/wheelbudget-zh.png)](https://lyzh205.github.io/WheelBudget/?lang=zh)
+
+　　[打开双盘示例](https://lyzh205.github.io/WheelBudget/?lang=zh)，D 盘还有 8 GiB，C 盘却差了 **495.74 MiB**。点一下「放到安装盘」，就能对比移动缓存前后的结果。安装包大小来自实测，两块盘的剩余空间采用模拟值。
 
 ## 先试一次
 
-　　下载仓库后双击 **docs/index.html**，选择“放到安装盘”，比较调整前后的空间。示例使用真实安装包的体积，磁盘可用量是模拟值。浏览器支持中文和英文。
+　　电脑需要 Python 3.11 或更新版本。下载 [wheelbudget.pyz](https://github.com/lyzh205/WheelBudget/releases/latest/download/wheelbudget.pyz)，在下载目录里运行下面这条命令，再打开生成的 `demo.html`。便携版内置了所需的 Python 依赖。[全部下载与校验文件](https://github.com/lyzh205/WheelBudget/releases/latest)
 
-　　在仓库目录中运行下面的命令。需要 Python 3.11 或更新版本。如果使用便携版，可以直接运行 **python wheelbudget.pyz --demo**。
+~~~sh
+python wheelbudget.pyz --demo --html demo.html
+~~~
+
+　　要检查实际项目，可以把公开 GitHub 仓库网址交给 WheelBudget。下面的项目使用 `uv.lock`，本机需要安装 [uv](https://docs.astral.sh/uv/)。打开生成的 `report.html`，就能看到本机各盘的空间预算。
+
+~~~sh
+python wheelbudget.pyz https://github.com/openai/openai-agents-python --html report.html
+~~~
+
+　　WheelBudget 通过 HTTP 分段读取 wheel 的 ZIP 目录。上图两份安装包共 242.49 MiB，测量时从包内读取了 **1.16 MiB** 数据。详见[实测过程和统计范围](docs/measurements.md)。
+
+## 从源码安装
+
+　　下载源码后，在仓库目录下运行这些命令。双击 `docs/index.html` 也能离线查看双盘示例。
 
 ~~~sh
 python -m pip install .
 wheelbudget --demo
-wheelbudget https://github.com/openai/openai-agents-python --html report.html
 wheelbudget . --html report.html
 ~~~
 

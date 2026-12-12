@@ -1,27 +1,42 @@
 # WheelBudget
 
-**Which drive will run out of space before your Python install finishes?**
+**Installing on D: but running out of space on C:?** Your Python environment and the uv cache can live on different drives. WheelBudget checks both before you install and shows whether moving the cache would help.
 
-An AI project can live on D: while its wheels expand into a cache on C:. Give WheelBudget a public GitHub link or a local manifest. It reads the matching wheels through HTTP byte ranges and shows whether moving the cache would make the install fit.
+[**Try the live demo**](https://lyzh205.github.io/WheelBudget/?lang=en) · [Download the portable app](https://github.com/lyzh205/WheelBudget/releases/latest/download/wheelbudget.pyz) · [简体中文](README.zh-CN.md) · [Measurements](docs/measurements.md)
 
-[简体中文](README.zh-CN.md) · [Interactive demo file](docs/index.html) · [Measurement notes](docs/measurements.md)
+[![The Windows wheels for PyTorch 2.8 and NumPy 2.2.6 total 242.49 MiB compressed and 1.23 GiB unpacked. Open the interactive example.](docs/wheelbudget.png)](https://lyzh205.github.io/WheelBudget/?lang=en)
 
-![WheelBudget demo showing a cache-drive shortage and the install drive with room available](docs/preview.png)
+In the [two-drive example](https://lyzh205.github.io/WheelBudget/?lang=en), D: has 8 GiB free, yet the cache on C: is **495.74 MiB short**. Select **On target drive** to see the same install fit. The wheel sizes are measured and the free space is simulated.
 
-## Try it
+## Try it with Python 3.11+
 
-Clone or download the source. Open **docs/index.html** in a browser for the offline example. Toggle **On target drive** to see whether moving the cache would let the installation fit. The example uses measured wheel sizes and simulated free space.
+Download [wheelbudget.pyz](https://github.com/lyzh205/WheelBudget/releases/latest/download/wheelbudget.pyz) and run the offline example in the download directory. The app bundles its Python dependency. [All downloads and checksums](https://github.com/lyzh205/WheelBudget/releases/latest)
 
-From the repository root, using Python 3.11+:
+~~~sh
+python wheelbudget.pyz --demo --html demo.html
+~~~
+
+To check a public GitHub project, give WheelBudget its URL. This example needs [uv](https://docs.astral.sh/uv/) to read the repository's `uv.lock`. Open `report.html` to compare the cache and installation drives on your machine.
+
+~~~sh
+python wheelbudget.pyz https://github.com/openai/openai-agents-python --html report.html
+~~~
+
+WheelBudget reads wheel ZIP directories with HTTP range requests. For the two wheels above, it read **1.16 MiB** of wheel data. The [measurement notes](docs/measurements.md) cover the requests counted, cross-drive installs and two real project scans.
+
+### Install from source
+
+From the repository root, run
 
 ~~~sh
 python -m pip install .
 wheelbudget --demo
-wheelbudget https://github.com/openai/openai-agents-python --html report.html
 wheelbudget /path/to/project --html report.html
 ~~~
 
-With uv installed, you can also run **uv run wheelbudget --demo** from the checkout. The portable **wheelbudget.pyz** release asset includes its Python dependency and accepts the same arguments. Run it with **python wheelbudget.pyz --demo**.
+With uv installed, you can also run `uv run wheelbudget --demo` from the checkout. Open `docs/index.html` locally for the offline interactive example.
+
+## Supported inputs
 
 | Input | What the scan covers |
 | --- | --- |
@@ -46,6 +61,8 @@ Online requirements resolution is optional. It contacts your configured package 
 GitHub mode uses public endpoints without credentials. It checks pylock.toml, uv.lock, then requirements.txt at the repository root. PyPI and PyTorch distribution hosts are supported in this mode. Other artifact hosts and workspace-only wheels are reported as unknown. For private repositories, subdirectories or custom indexes, use a trusted local checkout. With a public input, the default planned environment is .venv in your current directory.
 
 ## Read the result
+
+[![WheelBudget report showing a cache-drive shortage and enough room on the install drive](docs/preview.png)](https://lyzh205.github.io/WheelBudget/?lang=en)
 
 - **Payload** counts the expanded files expected on each filesystem. For a cold cache it includes the extracted wheels. A target on a different filesystem needs its own copy. On the same filesystem the default model assumes sharing. Use --link-mode copy when copying is required.
 - **Allowance** also budgets for same-filesystem copy fallback, all compressed archives potentially coexisting, and 256 MiB of headroom per filesystem with planned writes. Change that margin with --reserve-mib. Compressed staging follows the cache unless you set --staging DIR.
